@@ -1,0 +1,7 @@
+sample/
+site/
+data.json
+index.html
+cache/preview/
+__pycache__/
+.DS_Store

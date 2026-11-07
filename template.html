@@ -1,0 +1,485 @@
+<title>Maekinest Boys Football</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Graduate&display=swap">
+<style>
+/* Layout: signature masthead, three countdown cards, match list (IPTV squares | TV logo cards), tables at the bottom */
+:root{
+  --bg:#f3f5f1; --surface:#ffffff; --line:#dde2d9; --fg:#18201a; --muted:#64716a;
+  --accent:#1f6f43; --accent-soft:#e1efe6;
+  --gold:#a86b00; --gold-soft:#fbefd6;
+  --live:#c8261d;
+  --tile:#ffffff; --row-hi:#eef5ef;
+  --juv:#111111; --ars:#db0007; --mun:#c70101;
+  --varsity:"Graduate","Rockwell Extra Bold","Clarendon",Georgia,serif;
+  --v-fill:#f3e8cf; --v-line:#7b1426; --v-shadow:#2b0a12;  /* chenille cream, maroon felt, stitch shadow */
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1411; --surface:#171f1a; --line:#29342c; --fg:#e8eee9; --muted:#97a69b;
+  --accent:#5cc28a; --accent-soft:#1d3426; --gold:#e3a73b; --gold-soft:#3a2c12;
+  --live:#ff6a5e; --tile:#f4f6f3; --row-hi:#1e2b22; --juv:#e8eee9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1411; --surface:#171f1a; --line:#29342c; --fg:#e8eee9; --muted:#97a69b;
+  --accent:#5cc28a; --accent-soft:#1d3426; --gold:#e3a73b; --gold-soft:#3a2c12;
+  --live:#ff6a5e; --tile:#f4f6f3; --row-hi:#1e2b22; --juv:#e8eee9; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.4}
+.wrap{max-width:1040px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:26px}
+.wrap>*{min-width:0}
+h2{font-family:var(--display);font-weight:800;font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.sig{margin:0;font-family:var(--varsity);font-weight:400;text-transform:uppercase;line-height:.95;display:grid;justify-items:start;gap:2px;padding:4px 8px 6px 2px}
+.sig .a,.sig .b{color:var(--v-fill);-webkit-text-stroke:5px var(--v-line);paint-order:stroke fill;text-shadow:3px 3px 0 var(--v-line),4px 4px 0 var(--v-shadow)}
+.sig .a{font-size:clamp(2.4rem,8.5vw,3.9rem);letter-spacing:.04em}
+.sig .b{font-size:clamp(1rem,3.4vw,1.45rem);letter-spacing:.32em;-webkit-text-stroke-width:3.5px;text-shadow:2px 2px 0 var(--v-line),3px 3px 0 var(--v-shadow);padding-left:3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.upd{font-size:.82rem;color:var(--muted)}
+.get{border:0;background:var(--fg);color:var(--bg);border-radius:999px;padding:6px 16px;font-weight:600;font-size:.85rem;cursor:pointer}
+.get[disabled]{opacity:.55;cursor:default}
+.get-msg{font-size:.78rem;color:var(--muted)}
+.seg{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:3px}
+.seg button{border:0;background:none;padding:5px 8px;border-radius:999px;cursor:pointer;display:grid;place-items:center;opacity:.45}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);opacity:1;box-shadow:inset 0 0 0 1px var(--accent)}
+.seg svg{width:26px;height:16px;border-radius:2px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+
+/* countdown cards */
+.clubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.club{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 14px 16px;display:grid;gap:12px;justify-items:center;text-align:center}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;width:100%}
+.vs .tm{display:grid;justify-items:center;gap:4px;min-width:0}
+.vs .tm img,.vs .tm .crest{width:48px;height:48px;object-fit:contain}
+.vs .tm span{font-size:.8rem;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs .tm.ours span{font-weight:700}
+.vs .v{font-family:var(--display);font-weight:700;color:var(--muted);font-size:1rem}
+.cd{font-family:var(--display);font-weight:800;font-size:1.7rem;white-space:nowrap;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cd small{font-size:.9rem;color:var(--muted);font-weight:700;margin:0 3px 0 1px}
+.cd.live{color:var(--live)}
+.when{font-size:.78rem;color:var(--muted)}
+
+/* filters */
+.sec-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:.84rem;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.chip img,.chip .crest{width:18px;height:18px;object-fit:contain}
+
+/* matches */
+.list{display:grid;gap:14px;margin-top:12px}
+.match{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;overflow:hidden}
+.mh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ko{display:grid;justify-items:center;min-width:70px;padding-right:14px;border-right:1px solid var(--line)}
+.ko{gap:3px}
+.ko .dw{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.ko .d{font-size:.74rem;color:var(--muted);font-weight:600}
+.ko .t{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.teams{display:grid;gap:6px;min-width:0}
+.side{display:flex;align-items:center;gap:8px;min-width:0;font-weight:500}
+.side img,.side .crest{width:24px;height:24px;object-fit:contain;flex:none}
+.side .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side.ours .nm{font-weight:700}
+.side .sc{margin-left:auto;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.tags{display:grid;justify-items:end;gap:6px}
+.mh{padding:14px 16px}
+.vsx{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;min-width:0}
+.vsx .tm{display:grid;justify-items:center;gap:6px;min-width:0;text-align:center}
+.vsx .tm img,.vsx .tm .crest{width:56px;height:56px;object-fit:contain}
+.vsx .tm .crest{border-radius:50%;font-size:.9rem}
+.vsx .nm{font-family:var(--display);font-weight:700;font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vsx .tm:not(.ours) .nm{color:var(--muted)}
+.vsx .mid{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--muted);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);text-transform:lowercase}
+.vsx .mid em{font-style:normal;margin:0 2px}
+.right{display:grid;justify-items:end;gap:8px}
+.clock{display:flex;align-items:flex-start;gap:3px}
+.clock .u{display:grid;justify-items:center;gap:3px}
+.clock b{position:relative;display:block;min-width:2ch;padding:5px 7px 4px;border-radius:6px;background:var(--fg);color:var(--bg);font-family:var(--display);font-weight:800;font-size:1.55rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.clock b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bg);opacity:.4}
+.clock i{font-style:normal;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.clock .sep{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1;padding-top:6px;color:var(--muted)}
+.clock.live b{background:var(--live);color:#fff;letter-spacing:.06em}
+.clock.live b::after{display:none}
+.comp{display:grid;place-items:center;width:46px;height:46px;border-radius:9px;background:var(--tile);border:1px solid var(--line)}
+.comp img{width:36px;height:36px;object-fit:contain}
+.comp.txt{width:auto;padding:0 8px;font-size:.7rem;font-weight:600;color:#18201a}
+.when{display:inline-flex;align-items:center;gap:6px}
+.when .lg{width:22px;height:22px;object-fit:contain;background:var(--tile);border-radius:5px;padding:2px}
+.tabs-lg img{width:26px;height:26px;object-fit:contain;background:var(--tile);border-radius:5px;padding:2px}
+.chip.tabs-lg{padding:4px 10px 4px 5px}
+.until{font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.until.live{color:var(--live);font-weight:700}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.col{padding:12px 14px 14px;display:grid;gap:10px;align-content:start;min-width:0}
+.col+.col{border-left:1px solid var(--line)}
+.lab{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.empty{font-size:.84rem;color:var(--muted)}
+
+/* IPTV squares */
+.sq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.sq{position:relative;aspect-ratio:1;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:8px 6px 7px;text-align:center;overflow:hidden}
+.sq .logo{width:34px;height:34px;border-radius:8px;object-fit:contain;background:var(--tile)}
+.sq .num{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1}
+.sq .grp{font-size:.66rem;font-weight:600;line-height:1.15;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sq .top{display:grid;justify-items:center;gap:2px}
+.q{position:absolute;top:5px;left:5px;font-size:.58rem;font-weight:700;padding:1px 4px;border-radius:3px;background:var(--fg);color:var(--bg)}
+.en{position:absolute;top:5px;right:5px;font-size:.58rem;font-weight:700;padding:0 4px;border-radius:3px;color:var(--gold);border:1px solid var(--gold);background:var(--gold-soft)}
+
+/* TV logo cards */
+.tv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.tv{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;background:var(--bg);min-width:0}
+.tv .art{background:var(--tile);height:74px;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.tv .art img{width:56px;height:56px;object-fit:contain;border-radius:10px}
+.tv .art .ini{width:56px;height:56px;border-radius:10px;font-size:1rem}
+.tv .nm{font-size:.76rem;font-weight:500;padding:6px 8px 8px;line-height:1.25;overflow-wrap:anywhere}
+.ini{display:inline-grid;place-items:center;font-size:.62rem;font-weight:700;background:var(--line);color:var(--muted)}
+details summary{cursor:pointer;font-size:.8rem;color:var(--accent);font-weight:500;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:8px}
+.mini{display:flex;flex-wrap:wrap;gap:5px}
+.mini span{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;border:1px solid var(--line);border-radius:5px;padding:2px 6px 2px 3px}
+.mini img,.mini .ini{width:16px;height:16px;border-radius:3px;object-fit:contain;background:var(--tile)}
+
+.switch{margin-top:14px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font-weight:600;font-size:.9rem}
+.switch .knob{width:36px;height:20px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.switch .knob::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.switch[aria-checked="true"] .knob{background:var(--accent)}
+.switch[aria-checked="true"] .knob::after{left:18px}
+.switch .cnt{color:var(--muted);font-weight:500}
+.switch[hidden]{display:none!important}
+/* match cards: fixed height, one scrolling row per column */
+
+/* compact match cards; tapping one opens its channels inside the card */
+.match .open{all:unset;display:block;width:100%;cursor:pointer;box-sizing:border-box}
+.match .open:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+.match .mh{border-bottom:1px solid var(--line)}
+.mf{display:flex;align-items:center;gap:10px;padding:9px 16px;min-height:26px}
+.peek{display:flex}
+.peek img{width:24px;height:24px;border-radius:6px;object-fit:contain;background:var(--tile);border:2px solid var(--surface);margin-left:-6px}
+.peek img:first-child{margin-left:0}
+.sum{font-size:.8rem;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:.82rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.go svg{width:14px;height:14px;transition:transform .15s}
+.open[aria-expanded="true"] .go svg{transform:rotate(90deg)}
+.open[aria-expanded="true"] .mf{border-bottom:1px solid var(--line)}
+.drawer{display:grid;gap:14px;padding:14px 16px 16px;background:var(--bg)}
+.drawer section{display:grid;gap:8px}
+.drawer details summary{padding:4px 0}
+@media (hover:hover){.match:hover{border-color:var(--muted)}.match:hover .go{text-decoration:underline}}
+.sh{display:grid;gap:16px;padding:16px 18px 22px;overflow:auto;max-height:calc(100dvh - 48px);box-sizing:border-box}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sh-when{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.sh-when b{color:var(--accent);font-family:var(--display);font-weight:800;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}
+.x{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;flex:none}
+.x svg{width:14px;height:14px}
+.sh-vs{margin:0}
+.sh-cd{justify-self:center}
+.sh section{display:grid;gap:8px}
+.grid{display:grid;gap:8px}
+.g-iptv{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+.g-iptv .sq{aspect-ratio:1;padding:6px 5px;gap:2px}
+.g-iptv .sq .logo{width:26px;height:26px;border-radius:6px}
+.g-iptv .sq .num{font-size:1.6rem}
+.g-iptv .sq .grp{-webkit-line-clamp:1;font-size:.6rem}
+.g-tv{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.g-tv .tv{grid-template-rows:62px auto;min-height:100px}
+.g-tv .tv .art{height:62px}
+.g-tv .tv .art img,.g-tv .tv .art .ini{width:44px;height:44px;border-radius:9px}
+.g-tv .tv .nm{font-size:.72rem;padding:6px 7px 8px}
+.g-tv .tv.other{opacity:.85}
+.sh details summary{padding:4px 0}
+@media (max-width:600px){
+  .sh{max-height:88dvh;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .g-iptv{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+  .g-tv{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+  .g-tv .tv{grid-template-rows:50px auto;min-height:88px}
+  .g-tv .tv .art{height:50px}
+  .g-tv .tv .art img,.g-tv .tv .art .ini{width:36px;height:36px}
+  .g-tv .tv .nm{font-size:.64rem;padding:5px 6px 7px}
+  .mf{padding:8px 12px;gap:8px}
+  .peek img:nth-child(n+4){display:none}
+}
+/* tables */
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-variant-numeric:tabular-nums;font-size:.88rem}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+th.tm,td.tm{text-align:left;width:100%}
+td.tm{display:flex;align-items:center;gap:8px}
+td.tm img,td.tm .crest{width:20px;height:20px;object-fit:contain}
+td.rk{position:relative;padding-left:14px;color:var(--muted)}
+td.rk i{position:absolute;left:0;top:5px;bottom:5px;width:4px;border-radius:2px}
+tr.ours td{background:var(--row-hi);font-weight:700}
+tr.ours td.rk{color:var(--fg)}
+td.pts{font-weight:700}
+.warn{color:var(--live);font-size:.8rem}
+
+.match .col{align-content:start}
+/* channel rows never scroll: they wrap into a fixed number of rows, and a +N tile opens the rest */
+.strip{--tw:108px;--th:96px;--rows:1;--g:8px;display:flex;flex-wrap:wrap;gap:var(--g);align-content:flex-start;min-width:0;overflow:hidden;height:calc(var(--rows) * var(--th) + (var(--rows) - 1) * var(--g))}
+.strip.s-iptv{--tw:96px}
+.strip.open{height:auto;overflow:visible}
+.strip>*{flex:none}
+.strip .sq{width:var(--tw);height:var(--th);aspect-ratio:auto;box-sizing:border-box;padding:6px 5px;gap:2px}
+.strip .sq .logo{width:26px;height:26px;border-radius:6px}
+.strip .sq .num{font-size:1.6rem}
+.strip .sq .grp{-webkit-line-clamp:1;font-size:.6rem}
+.strip .tv{width:var(--tw);height:var(--th);grid-template-rows:60% auto;box-sizing:border-box}
+.strip .tv .art{height:auto}
+.strip .tv .art img,.strip .tv .art .ini{width:42px;height:42px;border-radius:8px}
+.strip .tv .nm{max-height:calc(2.4em + 5px);box-sizing:border-box;padding:5px 7px 0;font-size:.7rem;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.strip .tv.other{opacity:.8}
+.more-tile{width:var(--tw);height:var(--th);box-sizing:border-box;border:1px dashed var(--line);border-radius:10px;background:none;cursor:pointer;display:grid;place-items:center;align-content:center;gap:2px;color:var(--accent);font-weight:600}
+.more-tile b{font-family:var(--display);font-size:1.5rem;line-height:1}
+.more-tile span{font-size:.68rem}
+.strip .empty{align-self:center}
+@media (max-width:760px){
+  .clubs{grid-template-columns:1fr}
+  .club{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center}
+  .club .vs{width:auto;grid-template-columns:auto auto auto}
+  .club .vs .tm span{display:none}
+  .club .vs .tm img,.club .vs .tm .crest{width:40px;height:40px}
+  .club .cdw{justify-self:end;text-align:right}
+  .watch{grid-template-columns:1fr}
+  .col{padding:10px 12px 12px;gap:7px}
+  .col+.col{border-left:0;border-top:1px solid var(--line)}
+  .strip{--g:6px}
+  .strip.s-iptv{--tw:72px;--th:70px}
+  .strip.s-tv{--tw:72px;--th:76px;--rows:2}
+  .mh{padding:12px}
+  .clock b{font-size:1.25rem;padding:4px 6px 3px}
+  .clock .sep{font-size:1.05rem;padding-top:4px}
+  .comp{width:40px;height:40px}
+  .comp img{width:32px;height:32px}
+  .strip .sq .logo{width:20px;height:20px;border-radius:5px}
+  .strip .sq .num{font-size:1.3rem}
+  .strip .sq .grp{font-size:.55rem}
+  .strip .q,.strip .en{font-size:.5rem;top:3px}
+  .strip .q{left:3px}.strip .en{right:3px}
+  .strip .tv{grid-template-rows:44px auto}
+  .strip .tv .art img,.strip .tv .art .ini{width:32px;height:32px;border-radius:7px}
+  .strip .tv .nm{font-size:.6rem;padding:4px 5px 0;line-height:1.15;max-height:calc(2.3em + 4px)}
+  .more-tile b{font-size:1.2rem}
+}
+@media (max-width:460px){
+  .mh{grid-template-columns:auto minmax(0,1fr)}
+  .right{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;width:100%}
+  .vsx .tm img,.vsx .tm .crest{width:44px;height:44px}
+  .vsx .nm{font-size:.86rem;white-space:normal;text-overflow:clip;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.1em}
+  .vsx{gap:6px}
+  .vsx .mid{width:30px;height:30px;font-size:1.05rem}
+  .ko{min-width:60px;padding-right:10px}
+  .cd{font-size:1.5rem}
+  .tags{width:100%;justify-content:space-between}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 class="sig" aria-label="Maekinest Boys Football"><span class="a" aria-hidden="true">Maekinest</span><span class="b" aria-hidden="true">Boys Football</span></h1>
+    <div class="bar">
+      <span class="upd mono" id="upd"></span>
+      <button type="button" class="get" id="get" hidden>Get</button>
+      <span class="get-msg" id="get-msg" aria-live="polite"></span>
+      <div class="seg" role="group" aria-label="Time zone">
+        <button id="tz-uae" type="button" data-tz="Asia/Dubai" aria-label="UAE time" title="UAE time"><svg viewBox="0 0 12 6" aria-hidden="true"><rect width="12" height="2" fill="#00732f"/><rect y="2" width="12" height="2" fill="#ffffff"/><rect y="4" width="12" height="2" fill="#000000"/><rect width="3" height="6" fill="#ff0000"/></svg></button>
+        <button id="tz-uk" type="button" data-tz="Europe/London" aria-label="UK time" title="UK time"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="fx-h">
+    <div class="sec-h"><h2 id="fx-h">Fixtures</h2><div class="chips" id="filters"></div></div>
+    <div class="list" id="list"></div>
+    <button type="button" class="switch" id="upcoming" role="switch" aria-checked="false"><span class="knob" aria-hidden="true"></span>Upcoming Matches <span class="cnt" id="up-cnt"></span></button>
+    <div class="list" id="more" hidden></div>
+  </section>
+
+  <section aria-labelledby="tbl-h">
+    <div class="sec-h"><h2 id="tbl-h">Tables</h2><div class="chips" id="tabs" role="tablist"></div></div>
+    <div class="tbl-wrap"><table id="tbl"></table></div>
+  </section>
+  <div class="warn" id="errors"></div>
+</div>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+(function(){
+let D = JSON.parse(document.getElementById('data').textContent);
+let L = D.logos || {};
+const CLUB = {juv:{short:'Juventus',color:'var(--juv)'},ars:{short:'Arsenal',color:'var(--ars)'},mun:{short:'Man Utd',color:'var(--mun)'}};
+const OUR = new Set(D.teams.map(t=>t.id));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let showMore=store.get('more')==='1', tz=store.get('tz')||'Asia/Dubai', filt=store.get('team')||'all', tab=store.get('tab')||(D.standings[0]||{}).key;
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const initials=s=>esc(String(s||'?').replace(/[^A-Za-z0-9 ]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
+const crest=(id,name)=>{const u=L['t:'+id];return u?`<img src="${u}" alt="">`:`<span class="crest ini">${initials(name)}</span>`};
+const chLogo=(dom,name,cls)=>{const u=dom&&L['d:'+dom];return u?`<img class="${cls||''}" src="${u}" alt="">`:`<span class="ini ${cls||''}">${initials(name)}</span>`};
+const compLogo=(f)=>{const u=f.compId&&L['l:'+f.compId];return u?`<span class="comp" title="${esc(f.compName)}"><img src="${u}" alt="${esc(f.compName)}"></span>`:`<span class="comp txt">${esc(f.compName)}</span>`};
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:tz},o)).format(d);
+const isOver=d=>Date.now()-d>125*60000;
+const isLive=d=>Date.now()>=d && !isOver(d);
+const pad=n=>String(n).padStart(2,'0');
+
+function until(d){
+  if(isLive(d)) return 'Live';
+  const ms=d-Date.now(), h=Math.floor(ms/36e5), dd=Math.floor(h/24), m=Math.floor(ms%36e5/6e4);
+  return dd?`${dd}d ${h%24}h`:(h?`${h}h ${m}m`:`${m}m`);
+}
+function countdown(d){
+  if(isLive(d)) return '<div class="clock live" role="timer"><div class="u"><b>LIVE</b><i>now</i></div></div>';
+  let s=Math.max(0,Math.floor((d-Date.now())/60000));
+  const dd=Math.floor(s/1440); s%=1440; const h=Math.floor(s/60), m=s%60;
+  const u=(v,l)=>`<div class="u"><b>${pad(v)}</b><i>${l}</i></div>`;
+  return `<div class="clock" role="timer" aria-label="${dd} days ${h} hours ${m} minutes to kick-off">${u(dd,'days')}<span class="sep">:</span>${u(h,'hrs')}<span class="sep">:</span>${u(m,'mins')}</div>`;
+}
+function sides(team,f){
+  const me={id:team.id,name:CLUB[team.key].short}, op={id:f.opp.id,name:f.opp.short||f.opp.name};
+  return f.home?[me,op]:[op,me];
+}
+
+function renderTop(){
+  document.getElementById('upd').textContent='Updated '+fmt(new Date(D.generated),{weekday:'short',hour:'2-digit',minute:'2-digit'});
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tz===tz)));
+}
+
+function tick(){document.querySelectorAll('[data-cd]').forEach(el=>{el.innerHTML=countdown(new Date(el.dataset.cd))})}
+
+function renderFilters(){
+  const opts=[['all','All',null]].concat(D.teams.map(t=>[t.key,CLUB[t.key].short,t.id]));
+  document.getElementById('filters').innerHTML=opts.map(([k,n,id])=>`<button type="button" class="chip" id="f-${k}" data-k="${k}" aria-pressed="${filt===k}">${id?crest(id,n):''}${esc(n)}</button>`).join('');
+}
+
+function merged(){
+  const by=new Map();
+  D.teams.forEach(t=>t.fixtures.forEach(f=>{const e=by.get(f.id); if(e){e.ours.push(t.key)} else by.set(f.id,{f,team:t,ours:[t.key]})}));
+  return [...by.values()].filter(x=>(filt==='all'||x.ours.includes(filt))&&!isOver(new Date(x.f.utc))).sort((a,b)=>a.f.utc.localeCompare(b.f.utc));
+}
+
+const expanded=new Set(), STRIPS={};
+function iptvTile(c){
+  const logo=c.dom&&L['d:'+c.dom];
+  return `<div class="sq" title="${esc(c.label)}">${c.quality?`<span class="q">${esc(c.quality)}</span>`:''}${c.en?'<span class="en">EN</span>':''}
+    <div class="top">${logo?`<img class="logo" src="${logo}" alt="">`:''}<span class="num">${esc(c.num||'•')}</span></div>
+    <span class="grp">${esc(c.group)}</span></div>`;
+}
+function tvTile(c,other){return `<div class="tv${other?' other':''}" title="${esc(c.raw||c.name)}"><div class="art">${chLogo(c.dom,c.name)}</div><div class="nm">${esc(c.name)}</div></div>`}
+function iptvCol(f){
+  if(!f.iptv.length) return '<div class="strip s-iptv"><div class="empty">Not listed yet</div></div>';
+  const k='i'+f.id; STRIPS[k]=f.iptv.map(iptvTile);
+  return `<div class="strip s-iptv" data-k="${k}"></div>`;
+}
+function tvCol(f){
+  if(!f.tvListed) return '<div class="strip s-tv"><div class="empty">Not listed yet</div></div>';
+  const en=f.tv.filter(c=>c.en), rest=f.tv.filter(c=>!c.en);
+  if(!en.length&&!rest.length) return '<div class="strip s-tv"><div class="empty">No channels listed</div></div>';
+  const k='t'+f.id; STRIPS[k]=en.map(c=>tvTile(c,false)).concat(rest.map(c=>tvTile(c,true)));
+  STRIPS[k].enCount=en.length;
+  return `<div class="strip s-tv" data-k="${k}"></div>`;
+}
+function layoutStrips(){
+  document.querySelectorAll('.strip[data-k]').forEach(el=>{
+    const k=el.dataset.k, tiles=STRIPS[k]; if(!tiles) return;
+    if(expanded.has(k)){el.classList.add('open');el.innerHTML=tiles.join('');return}
+    const cs=getComputedStyle(el), tw=parseFloat(cs.getPropertyValue('--tw')), g=parseFloat(cs.getPropertyValue('--g')), rows=parseInt(cs.getPropertyValue('--rows'))||1;
+    const minTw=parseFloat(el.dataset.minTw||(el.dataset.minTw=tw)); el.style.removeProperty('--tw');
+    const base=parseFloat(getComputedStyle(el).getPropertyValue('--tw'))||minTw;
+    const cols=Math.max(1,Math.floor((el.clientWidth+g)/(base+g))), cap=cols*rows;
+    el.style.setProperty('--tw',((el.clientWidth-(cols-1)*g)/cols-0.5)+'px');
+    // TV rows show English channels; the rest of the world sits behind +N
+    const pool=tiles.enCount!=null?tiles.slice(0,Math.max(tiles.enCount,0)):tiles;
+    let show=pool.length, hidden=tiles.length-pool.length;
+    if(show+(hidden?1:0)>cap){show=cap-1; hidden=tiles.length-show}
+    let h=tiles.slice(0,show).join('');
+    if(!show&&tiles.enCount===0) h+='<div class="empty" style="width:auto">No English channel listed</div>';
+    if(hidden) h+=`<button type="button" class="more-tile" data-more="${k}"><b>+${hidden}</b><span>more</span></button>`;
+    el.innerHTML=h;
+  });
+}
+let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(layoutStrips,120)});
+function renderList(){
+  const items=merged(), el=document.getElementById('list'), more=document.getElementById('more'), sw=document.getElementById('upcoming');
+  if(!items.length){el.innerHTML='<div class="empty">No upcoming fixtures</div>';more.innerHTML='';sw.hidden=true;return}
+  const card=({f,team,ours})=>{
+    const d=new Date(f.utc), live=isLive(d), [h,a]=sides(team,f);
+    const sc=f.score&&live?(f.home?f.score:[f.score[1],f.score[0]]):null;
+    const side=x=>`<div class="tm${OUR.has(x.id)?' ours':''}">${crest(x.id,x.name)}<span class="nm">${esc(x.name)}</span></div>`;
+    const enTv=f.tv.filter(c=>c.en), peek=f.iptv.concat(enTv).filter(c=>c.dom&&L['d:'+c.dom]).slice(0,5);
+    const sum=[f.iptv.length?`${f.iptv.length} IPTV`:'',enTv.length?`${enTv.length} TV`:''].filter(Boolean).join(' · ')||'Channels not listed yet';
+    return `<article class="match" style="--c:${CLUB[ours[0]].color}"><button type="button" class="open" data-open="${esc(f.id)}" aria-expanded="${openId===f.id}">
+      <div class="mh">
+        <div class="ko"><span class="dw">${fmt(d,{weekday:'short'})}</span><span class="t">${fmt(d,{hour:'2-digit',minute:'2-digit',hour12:false})}</span><span class="d">${fmt(d,{day:'numeric',month:'short'})}</span></div>
+        <div class="vsx">${side(h)}<span class="mid">${sc?`${esc(sc[0])}<em>-</em>${esc(sc[1])}`:'v'}</span>${side(a)}</div>
+        <div class="right">${compLogo(f)}<div data-cd="${f.utc}">${countdown(d)}</div></div>
+      </div>
+      <div class="mf"><span class="peek">${peek.map(c=>`<img src="${L['d:'+c.dom]}" alt="">`).join('')}</span><span class="sum">${esc(sum)}</span><span class="go">${openId===f.id?'Hide channels':'Where to watch'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </button>${openId===f.id?drawerHtml(f):''}</article>`;
+  };
+  const keys=filt==='all'?D.teams.map(t=>t.key):[filt], nextIds=new Set();
+  keys.forEach(k=>{const x=items.find(x=>x.ours.includes(k)); if(x) nextIds.add(x.f.id)});
+  el.innerHTML=items.filter(x=>nextIds.has(x.f.id)).map(card).join('');
+  const rest=items.filter(x=>!nextIds.has(x.f.id));
+  sw.hidden=!rest.length; sw.setAttribute('aria-checked',String(showMore));
+  document.getElementById('up-cnt').textContent=rest.length;
+  more.hidden=!showMore; more.innerHTML=showMore?rest.map(card).join(''):'';
+  layoutStrips();
+}
+
+let openId=null;
+function drawerHtml(f){
+  const en=f.tv.filter(c=>c.en), rest=f.tv.filter(c=>!c.en);
+  return `<div class="drawer">
+    <section><span class="lab">IPTV</span>${f.iptv.length?`<div class="grid g-iptv">${f.iptv.map(iptvTile).join('')}</div>`:'<div class="empty">Not on the IPTV list yet. It usually appears a day or two before kick-off.</div>'}</section>
+    <section><span class="lab">TV · English</span>${!f.tvListed?'<div class="empty">Channels not listed yet. They usually appear 1-2 weeks before kick-off.</div>':(en.length?`<div class="grid g-tv">${en.map(c=>tvTile(c,false)).join('')}</div>`:'<div class="empty">No English channel listed.</div>')}
+      ${rest.length?`<details><summary>+${rest.length} more worldwide</summary><div class="grid g-tv">${rest.map(c=>tvTile(c,true)).join('')}</div></details>`:''}</section>
+  </div>`;
+}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=D.standings.map(s=>`<button type="button" role="tab" class="chip tabs-lg" id="tab-${s.key.replace('.','-')}" data-k="${s.key}" aria-pressed="${tab===s.key}" aria-selected="${tab===s.key}" title="${esc(s.name)}">${L['l:'+s.lgId]?`<img src="${L['l:'+s.lgId]}" alt="">`:''}${esc(s.short)}</button>`).join('');
+}
+function renderTable(){
+  const s=D.standings.find(x=>x.key===tab)||D.standings[0], t=document.getElementById('tbl');
+  if(!s){t.innerHTML='';return}
+  t.innerHTML='<thead><tr><th>#</th><th class="tm">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>'+
+    s.groups.flatMap(g=>g.rows).map(r=>`<tr class="${OUR.has(r.id)?'ours':''}"><td class="rk">${r.noteColor?`<i style="background:${esc(r.noteColor)}" title="${esc(r.note)}"></i>`:''}${r.rank}</td><td class="tm">${crest(r.id,r.name)}<span>${esc(r.name)}</span></td><td>${esc(r.p)}</td><td>${esc(r.w)}</td><td>${esc(r.d)}</td><td>${esc(r.l)}</td><td>${esc(r.gd)}</td><td class="pts">${esc(r.pts)}</td></tr>`).join('')+'</tbody>';
+}
+
+/* Get: loads the newest data the timed refresh has published, without reloading the page */
+const getBtn=document.getElementById('get'), getMsg=document.getElementById('get-msg');
+getBtn.hidden=false;
+getBtn.addEventListener('click',async()=>{
+  getBtn.disabled=true; getBtn.textContent='Getting…'; getMsg.textContent='';
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    const nd=await r.json();
+    const fresh=nd.generated!==D.generated;
+    D=nd; L=D.logos||{}; all(); showErrors();
+    getMsg.textContent=fresh?'Updated':'Already up to date';
+  }catch(e){ getMsg.textContent='Could not reach the latest data. Try again.' }
+  getBtn.disabled=false; getBtn.textContent='Get';
+  setTimeout(()=>{getMsg.textContent=''},4000);
+});
+function showErrors(){document.getElementById('errors').textContent=D.errors&&D.errors.length?'Not refreshed: '+D.errors.map(e=>e.split(':')[0]).join(', '):''}
+showErrors();
+
+function all(){renderTop();renderFilters();renderList();renderTabs();renderTable()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||b===getBtn) return;
+  if(b.dataset.open){const id=b.dataset.open; openId=openId===id?null:id; renderList(); if(openId){const a=document.querySelector(`[data-open="${CSS.escape(id)}"]`); if(a) a.closest('article').scrollIntoView({block:'nearest',behavior:'smooth'})} return}
+  if(b.dataset.more){expanded.add(b.dataset.more);renderList();return}
+  if(b.id==='upcoming'){showMore=!showMore;store.set('more',showMore?'1':'0');renderList()}
+  else if(b.dataset.tz){tz=b.dataset.tz;store.set('tz',tz);all()}
+  else if(b.closest('#filters')){filt=b.dataset.k;store.set('team',filt);renderFilters();renderList()}
+  else if(b.closest('#tabs')){tab=b.dataset.k;store.set('tab',tab);renderTabs();renderTable()}
+});
+all();
+setInterval(tick,20000);
+setInterval(renderList,60000);
+})();
+</script>
