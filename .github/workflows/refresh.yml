@@ -2,7 +2,7 @@ name: Refresh board
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours (UTC)
+    - cron: "17 3,9,14,19 * * *"   # 7:17 AM, 1:17 PM, 6:17 PM, 11:17 PM UAE (after the IPTV list updates ~10:30 PM)
   workflow_dispatch:          # "Run workflow" button in GitHub
   push:
     branches: [main]
