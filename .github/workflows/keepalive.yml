@@ -1,0 +1,25 @@
+name: Keep alive
+
+# GitHub switches off timed workflows after 60 days without a commit.
+# This makes a tiny commit on the 1st of every month so "Refresh board" keeps running.
+on:
+  schedule:
+    - cron: "43 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit a timestamp
+        run: |
+          date -u +%Y-%m-%dT%H:%M:%SZ > .keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .keepalive
+          git commit -m "Keep scheduled refresh alive"
+          git push
